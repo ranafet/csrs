@@ -5,7 +5,7 @@ message ResolveRequest {
     bytes mac_address = 1;
 }
 
-message Failure;
+message Failure {}
 
 message ResolveResponse {
     oneof payload {

@@ -4,6 +4,7 @@ syntax = "proto3";
 
 /// Represents modulation of the emission type
 enum Modulation {
+    MODULATION_TYPE_UNSPECIFIED = 0; // X
     MODULATION_TYPE_AM = 1; // A
     MODULATION_TYPE_INDEPENDENT_SIDEBAND = 2; // B
     MODULATION_TYPE_VESTIGAL_SIDEBAND = 3; // C
@@ -21,7 +22,6 @@ enum Modulation {
     MODULATION_TYPE_REDUCED_VARIABLE = 15; // R
     MODULATION_TYPE_PM_COMBINED = 16; // V
     MODULATION_TYPE_COMBINED = 17; // W
-    MODULATION_TYPE_UNKNOWN = 18; // X
 }
 
 /// Represents channel order of the emission type
@@ -51,8 +51,8 @@ enum InformationType {
 
 /// Represents a radio emitter designator
 message EmitterDesignator {
-    uint32 bandwidth = 0;
-    ModulationType modulation = 1;
-    ChannelOrder channel_order = 2;
-    InformationType information_type = 3;
+    uint32 bandwidth = 1;
+    Modulation modulation = 2;
+    ChannelOrder channel_order = 3;
+    InformationType information_type = 4;
 }
