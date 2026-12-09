@@ -333,6 +333,7 @@ version = "0.1.0"
 dependencies = [
  "futuresdr",
  "itertools",
+ "prost",
  "prost-build",
  "protoc-bin-vendored",
  "regex",
