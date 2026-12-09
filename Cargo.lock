@@ -336,7 +336,6 @@ dependencies = [
  "prost",
  "prost-build",
  "protoc-bin-vendored",
- "regex",
  "serde",
  "tokio",
  "toml",
