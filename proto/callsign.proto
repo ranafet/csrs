@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+message Callsign {
+    string prefix = 1;
+    int32 region = 2;
+    string suffix = 3;
+}
+
+enum Mobility {
+    STATIONARY = 0;
+    PORTABLE = 1;
+    MOBILE = 2;
+    MARITIME_MOBILE = 4;
+    AERONAUTICAL_MOBILE = 8;
+}
+
+message RoamingCallsign {
+    string prefix = 1;
+    Callsign callsign = 2;
+    string suffix = 3;
+    Mobility mobility = 4;
+}

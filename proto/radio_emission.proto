@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+// Represents ITU radio emission types
+
+/// Represents modulation of the emission type
+enum Modulation {
+    MODULATION_TYPE_AM = 1; // A
+    MODULATION_TYPE_INDEPENDENT_SIDEBAND = 2; // B
+    MODULATION_TYPE_VESTIGAL_SIDEBAND = 3; // C
+    MODULATION_TYPE_AM_PM_COMBINED = 4; // D
+    MODULATION_TYPE_FM = 5; // F
+    MODULATION_TYPE_PM = 6; // G
+    MODULATION_TYPE_SSB = 7; // H
+    MODULATION_TYPE_SSB_SUPPRESSED_CARRIER = 8; // J
+    MODULATION_TYPE_PULSE_AMPLITUDE = 9; // K
+    MODULATION_TYPE_PULSE_WIDTH = 10; // L
+    MODULATION_TYPE_PULSE_POSITION = 11; // M
+    MODULATION_TYPE_UNMODULATED = 12; // N
+    MODULATION_TYPE_PULSE_UNMODULATED = 13; // P
+    MODULATION_TYPE_PULSES_AM_FM_MODULATED = 14; // Q
+    MODULATION_TYPE_REDUCED_VARIABLE = 15; // R
+    MODULATION_TYPE_PM_COMBINED = 16; // V
+    MODULATION_TYPE_COMBINED = 17; // W
+    MODULATION_TYPE_UNKNOWN = 18; // X
+}
+
+/// Represents channel order of the emission type
+enum ChannelOrder {
+    CHANNEL_ORDER_NOT_MODULATED = 0;
+    CHANNEL_ORDER_DIGITAL_SINGLE_NO_SUBCARRIER = 1;
+    CHANNEL_ORDER_DIGITAL_SINGLE_WITH_SUBCARRIER = 2;
+    CHANNEL_ORDER_ANALOG_SINGLE = 3;
+    CHANNEL_ORDER_DIGITAL_MULTIPLE = 7;
+    CHANNEL_ORDER_ANALOG_MULTIPLE = 8;
+    CHANNEL_ORDER_COMBINED = 9;
+    CHANNEL_ORDER_UNKNOWN = 10; // X
+}
+
+/// Represents data type of the emission type
+enum InformationType {
+    INFORMATION_TYPE_AURAL_TELEGRAPH = 0; // A
+    INFORMATION_TYPE_MACHINE_DECODED_TELEGRAPH = 1; // B
+    INFORMATION_TYPE_FACSMILE = 3; // C
+    INFORMATION_TYPE_DATA_TELEMETRY = 4; // D
+    INFORMATION_TYPE_RADIOTELEPHONY = 5; // E
+    INFORMATION_TYPE_RADIOTELEVISION = 6; // F
+    INFORMATION_TYPE_NONE = 7; // N
+    INFORMATION_TYPE_COMBINED = 8; // W
+    INFORMATION_TYPE_UNKNOWN = 9; // X
+}
+
+/// Represents a radio emitter designator
+message EmitterDesignator {
+    uint32 bandwidth = 0;
+    ModulationType modulation = 1;
+    ChannelOrder channel_order = 2;
+    InformationType information_type = 3;
+}

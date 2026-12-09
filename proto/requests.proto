@@ -1,0 +1,15 @@
+syntax = "proto3";
+import "station.proto";
+
+message ResolveRequest {
+    bytes mac_address = 1;
+}
+
+message Failure;
+
+message ResolveResponse {
+    oneof payload {
+        Failure failure_response = 1;
+        Station station = 2;
+    }
+}

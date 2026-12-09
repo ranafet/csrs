@@ -1,0 +1,15 @@
+syntax = "proto3";
+import "callsign.proto";
+
+enum StationType {
+    STATION_TYPE_UNSPECIFIED = 0;
+    STATION_TYPE_SIMPLEX = 1;
+    STATION_TYPE_REPEATER = 2;
+}
+
+message Station {
+    fixed32 id = 1;
+    bytes mac_address = 2;
+    Callsign callsign = 3;
+    StationType station_type = 4;
+}
