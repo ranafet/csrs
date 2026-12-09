@@ -321,6 +321,45 @@ mod tests {
     }
 
     #[test]
+    fn futuresdr_message_block_resolves_a_request() {
+        let address = vec![0x02, 0x11, 0x22, 0xaa, 0xbb, 0xcc];
+        let station = Station {
+            id: 7,
+            mac_address: address.clone(),
+            callsign: Some(Callsign {
+                prefix: "W".into(),
+                region: 1,
+                suffix: "ABC".into(),
+            }),
+            station_type: StationType::Simplex as i32,
+        };
+        let runtime = Runtime::new();
+        let mut flowgraph = Flowgraph::new();
+        let resolver = flowgraph
+            .add(ResolverBlock {
+                stations: Arc::new(HashMap::from([(address.clone(), station.clone())])),
+            })
+            .unwrap();
+        let running = runtime.start(flowgraph).unwrap();
+        let request = ResolveRequest::new(address);
+        let response = futuresdr::runtime::block_on(running.call(
+            resolver.id(),
+            "resolve",
+            Pmt::Blob(request.encode_to_vec()),
+        ))
+        .unwrap();
+        let Pmt::Blob(response) = response else {
+            panic!("resolver block did not return a protobuf blob");
+        };
+
+        assert_eq!(
+            ResolveResponse::decode_length_delimited(response.as_slice()).unwrap(),
+            ResolveResponse::resolved(station)
+        );
+        futuresdr::runtime::block_on(running.stop_and_wait()).unwrap();
+    }
+
+    #[test]
     fn resolves_known_addresses_and_returns_failure_for_unknown_ones() {
         let address = vec![0x02, 0x11, 0x22, 0xaa, 0xbb, 0xcc];
         let station = Station {
