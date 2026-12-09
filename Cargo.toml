@@ -8,7 +8,9 @@ futuresdr = "0.10.0"
 itertools = "0.15.0"
 prost = "0.14.6"
 regex = "1.13.2"
+serde = { version = "1", features = ["derive"] }
 tokio = "1.54.1"
+toml = "1.2"
 
 [build-dependencies]
 prost-build = "0.14"
